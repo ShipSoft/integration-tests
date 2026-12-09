@@ -12,7 +12,9 @@ the next:
 Each package's own tests use synthetic input. These tests feed every stage
 the real output of the stage before it, so they catch mismatches in file
 layout, product names, detector ids and data-model versions between the
-repositories.
+repositories. The
+[Integration tests](https://shipsoft.github.io/Documentation/dev-guide/ci-and-conventions/#integration-tests)
+section of the developer guide explains where they fit into CI.
 
 ## Running
 
