@@ -18,8 +18,8 @@
 #   P_MIN, P_MAX    gun momentum range in GeV/c (default 10, 50)
 #   MAX_THETA       gun opening angle in rad (default 0.01)
 #   VERTEX_Z        gun vertex in mm, upstream of the upstream tagger (default 30000)
-#   DETECTOR_IDS    how aegir is told the detector ids: positional (aegir
-#                   <= 0.5) or explicit (later aegir) (default positional)
+#   DETECTOR_IDS    how aegir is told the detector ids: explicit (aegir
+#                   >= 0.6) or positional (older aegir) (default explicit)
 #   AEGIR_RUN, SHANNON_RUN, TROUT_RUN
 #                   command prefix to run that stage's phlex with, e.g.
 #                   "pixi run --manifest-path ../aegir/pixi.toml" (default: none,
@@ -40,7 +40,7 @@ P_MIN=${P_MIN:-10}
 P_MAX=${P_MAX:-50}
 MAX_THETA=${MAX_THETA:-0.01}
 VERTEX_Z=${VERTEX_Z:-30000}
-DETECTOR_IDS=${DETECTOR_IDS:-positional}
+DETECTOR_IDS=${DETECTOR_IDS:-explicit}
 AEGIR_WORKFLOWS=${AEGIR_WORKFLOWS:-$CONDA_PREFIX/share/aegir/workflows}
 TROUT_WORKFLOWS=${TROUT_WORKFLOWS:-$CONDA_PREFIX/share/trout/workflows}
 field_lib=$SHIPFIELD_ROOT/share/field
