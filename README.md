@@ -37,7 +37,7 @@ repositories side by side:
 
 ```sh
 for repo in aegir Shannon Trout; do pixi run --manifest-path ../$repo/pixi.toml install; done
-AEGIR_INPUTS=resources SHANNON_POT_ON=source \
+AEGIR_INPUTS=resources SHANNON_POT_ON=source TROUT_READS=windows \
 AEGIR_RUN="pixi run --manifest-path $PWD/../aegir/pixi.toml" \
 SHANNON_RUN="pixi run --manifest-path $PWD/../Shannon/pixi.toml" \
 TROUT_RUN="pixi run --manifest-path $PWD/../Trout/pixi.toml" \
@@ -47,8 +47,8 @@ pixi run test
 ```
 
 Leave out any of the `*_RUN` variables to use the released package for
-that stage instead, and with it `AEGIR_INPUTS` for aegir or
-`SHANNON_POT_ON` for Shannon. For aegir 0.5 or older, set
+that stage instead, and with it the stage's setting: `AEGIR_INPUTS`,
+`SHANNON_POT_ON` or `TROUT_READS`. For aegir 0.5 or older, set
 `DETECTOR_IDS=positional`.
 
 ## What is checked
@@ -87,9 +87,9 @@ prints them as known failures without failing the job:
   placeholder 100 mm hit uncertainty leaves the momentum unmeasured
   ([Trout#48](https://github.com/ShipSoft/Trout/issues/48)).
 
-Shannon's output has no spill boundaries and Trout hands the whole input
-file to every spill, so the chain reconstructs all events as a single
-spill ([Shannon#51](https://github.com/ShipSoft/Shannon/issues/51)).
+Shannon's output has no spill boundaries and Trout up to 0.4 hands the
+whole input file to every spill, so the chain reconstructs all events as a
+single spill ([Shannon#51](https://github.com/ShipSoft/Shannon/issues/51)).
 
 Change the `validate` task to `--tracking require` once Trout reconstructs
 real straw-tube hits.
@@ -116,6 +116,10 @@ default, for the released package) or `resources` (for main).
 Shannon up to 0.5 reads `pot` in `digitise_hits`, later versions in
 `read_sim_file`. `SHANNON_POT_ON` selects between them: `module` (the
 default, for the released package) or `source` (for main).
+
+Trout up to 0.4 reconstructs the whole input as one spill, later versions
+cut it into time windows. `TROUT_READS` selects between them: `spill` (the
+default, for the released package) or `windows` (for main).
 
 ## Contributing
 

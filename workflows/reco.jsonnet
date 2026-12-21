@@ -9,11 +9,16 @@ local field_maps = import 'field_maps.libsonnet';
 local reconstruction = import 'lib/reconstruction.libsonnet';
 
 local ext(name) = std.extVar(name);
+
+// Trout up to 0.4 reconstructs the whole file as one spill; later Trout cuts
+// it into time windows and only writes the simulated particles when asked.
+// Select with --ext-str reads=spill|windows.
+local reads = ext('reads');
+assert std.member(['spill', 'windows'], reads) : 'reads must be spill or windows';
 local spectrometer = [m for m in field_maps.magnets if m.name == 'Spectrometer'][0];
 
 reconstruction({
   input_file: ext('input_file'),
-  total_spills: std.parseInt(ext('spills')),
   db_file: ext('geometry'),
   field: {
     file: spectrometer.file,
@@ -22,4 +27,4 @@ reconstruction({
   },
   rntuple_file: ext('rntuple_file'),
   histo_file: ext('histo_file'),
-})
+} + (if reads == 'spill' then { total_spills: 1 } else { sim_particles: true }))
