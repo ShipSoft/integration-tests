@@ -25,6 +25,9 @@
 #   SHANNON_POT_ON  what Shannon reads POT from: module (digitise_hits, Shannon
 #                   <= 0.5) or source (read_sim_file, later Shannon) (default
 #                   module)
+#   TROUT_READS     how Trout reads its input: spill (all of it as one spill,
+#                   Trout <= 0.4) or windows (time windows, later Trout)
+#                   (default spill)
 #   AEGIR_RUN, SHANNON_RUN, TROUT_RUN
 #                   command prefix to run that stage's phlex with, e.g.
 #                   "pixi run --manifest-path ../aegir/pixi.toml" (default: none,
@@ -48,6 +51,7 @@ VERTEX_Z=${VERTEX_Z:-30000}
 DETECTOR_IDS=${DETECTOR_IDS:-explicit}
 AEGIR_INPUTS=${AEGIR_INPUTS:-sources}
 SHANNON_POT_ON=${SHANNON_POT_ON:-module}
+TROUT_READS=${TROUT_READS:-spill}
 AEGIR_WORKFLOWS=${AEGIR_WORKFLOWS:-$CONDA_PREFIX/share/aegir/workflows}
 TROUT_WORKFLOWS=${TROUT_WORKFLOWS:-$CONDA_PREFIX/share/trout/workflows}
 field_lib=$SHIPFIELD_ROOT/share/field
@@ -90,10 +94,10 @@ jsonnet --ext-str spills="$EVENTS" --ext-str seed="$SEED" --ext-str pot="$POT" \
     "$here/workflows/digi.jsonnet" >"$out/digi.json"
 stage digi "${SHANNON_RUN:-}"
 
-# Shannon's output has no spill boundaries and Trout hands the whole file to
-# every spill, so all events are reconstructed as one spill.
+# Shannon's output has no spill boundaries. Trout up to 0.4 hands the whole
+# file to every spill, so all events are reconstructed as one spill.
 jsonnet -J "$TROUT_WORKFLOWS" -J "$field_lib" \
-    --ext-str spills=1 --ext-str input_file=digi.root \
+    --ext-str reads="$TROUT_READS" --ext-str input_file=digi.root \
     --ext-str geometry="$out/ship_geometry.db" \
     --ext-str rntuple_file=reco.root --ext-str histo_file=reco_validation.root \
     "$here/workflows/reco.jsonnet" >"$out/reco.json"
