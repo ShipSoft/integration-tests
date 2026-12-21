@@ -8,6 +8,14 @@
 // window of Shannon's per-spill time offset: 1.2e9 ns * pot / 4e13.
 local ext(name) = std.extVar(name);
 
+// Shannon up to 0.5 draws the time offsets in digitise_hits; later Shannon
+// draws them in read_sim_file, from a seed of their own, and rejects `pot` on
+// digitise_hits. Select with --ext-str pot_on=module|source.
+local pot_on = ext('pot_on');
+assert std.member(['module', 'source'], pot_on) : 'pot_on must be module or source';
+local pot = std.parseJson(ext('pot'));
+local seed = std.parseInt(ext('seed'));
+
 {
   stage: 'digitisation',
   driver: {
@@ -23,6 +31,8 @@ local ext(name) = std.extVar(name);
       input_file: ext('input_file'),
       ntuple_name: 'events',
       layer: 'spill',
+      [if pot_on == 'source' then 'pot']: pot,
+      [if pot_on == 'source' then 'time_seed']: seed,
     },
   },
 
@@ -30,8 +40,8 @@ local ext(name) = std.extVar(name);
     digitise_hits: {
       cpp: 'digitise_hits',
       layer: 'spill',
-      seed: std.parseInt(ext('seed')),
-      pot: std.parseJson(ext('pot')),
+      seed: seed,
+      [if pot_on == 'module' then 'pot']: pot,
     },
     digitised_output: {
       cpp: 'digitised_output_module',

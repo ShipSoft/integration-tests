@@ -37,7 +37,7 @@ repositories side by side:
 
 ```sh
 for repo in aegir Shannon Trout; do pixi run --manifest-path ../$repo/pixi.toml install; done
-AEGIR_INPUTS=resources \
+AEGIR_INPUTS=resources SHANNON_POT_ON=source \
 AEGIR_RUN="pixi run --manifest-path $PWD/../aegir/pixi.toml" \
 SHANNON_RUN="pixi run --manifest-path $PWD/../Shannon/pixi.toml" \
 TROUT_RUN="pixi run --manifest-path $PWD/../Trout/pixi.toml" \
@@ -47,8 +47,9 @@ pixi run test
 ```
 
 Leave out any of the `*_RUN` variables to use the released package for
-that stage instead. `AEGIR_INPUTS=resources` needs an aegir newer than 0.6;
-leave it out for the released one. For aegir 0.5 or older, set `DETECTOR_IDS=positional`.
+that stage instead, and with it `AEGIR_INPUTS` for aegir or
+`SHANNON_POT_ON` for Shannon. For aegir 0.5 or older, set
+`DETECTOR_IDS=positional`.
 
 ## What is checked
 
@@ -111,6 +112,10 @@ the form: `explicit` (the default) or `positional` for aegir up to 0.5.
 aegir up to 0.6 takes the geometry and the field as sources, later versions
 as phlex resources. `AEGIR_INPUTS` selects between them: `sources` (the
 default, for the released package) or `resources` (for main).
+
+Shannon up to 0.5 reads `pot` in `digitise_hits`, later versions in
+`read_sim_file`. `SHANNON_POT_ON` selects between them: `module` (the
+default, for the released package) or `source` (for main).
 
 ## Contributing
 
