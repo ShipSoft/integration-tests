@@ -54,6 +54,7 @@ jobs:
       - name: Run the chain
         env:
           DETECTOR_IDS: explicit
+          AEGIR_INPUTS: resources
           AEGIR_RUN: pixi run --manifest-path ${{ github.workspace }}/mains/aegir/pixi.toml
           SHANNON_RUN: pixi run --manifest-path ${{ github.workspace }}/mains/Shannon/pixi.toml
           TROUT_RUN: pixi run --manifest-path ${{ github.workspace }}/mains/Trout/pixi.toml

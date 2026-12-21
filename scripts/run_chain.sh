@@ -20,6 +20,8 @@
 #   VERTEX_Z        gun vertex in mm, upstream of the upstream tagger (default 30000)
 #   DETECTOR_IDS    how aegir is told the detector ids: explicit (aegir
 #                   >= 0.6) or positional (older aegir) (default explicit)
+#   AEGIR_INPUTS    where aegir takes the geometry and the field from: sources
+#                   (aegir <= 0.6) or resources (later aegir) (default sources)
 #   AEGIR_RUN, SHANNON_RUN, TROUT_RUN
 #                   command prefix to run that stage's phlex with, e.g.
 #                   "pixi run --manifest-path ../aegir/pixi.toml" (default: none,
@@ -41,6 +43,7 @@ P_MAX=${P_MAX:-50}
 MAX_THETA=${MAX_THETA:-0.01}
 VERTEX_Z=${VERTEX_Z:-30000}
 DETECTOR_IDS=${DETECTOR_IDS:-explicit}
+AEGIR_INPUTS=${AEGIR_INPUTS:-sources}
 AEGIR_WORKFLOWS=${AEGIR_WORKFLOWS:-$CONDA_PREFIX/share/aegir/workflows}
 TROUT_WORKFLOWS=${TROUT_WORKFLOWS:-$CONDA_PREFIX/share/trout/workflows}
 field_lib=$SHIPFIELD_ROOT/share/field
@@ -70,7 +73,7 @@ jsonnet -J "$AEGIR_WORKFLOWS" -J "$field_lib" \
     --ext-str events="$EVENTS" --ext-str seed="$SEED" \
     --ext-str p_min="$P_MIN" --ext-str p_max="$P_MAX" \
     --ext-str max_theta="$MAX_THETA" --ext-str vertex_z="$VERTEX_Z" \
-    --ext-str detector_ids="$DETECTOR_IDS" \
+    --ext-str detector_ids="$DETECTOR_IDS" --ext-str aegir_inputs="$AEGIR_INPUTS" \
     --ext-str geometry="$out/ship_geometry.db" \
     --ext-str rntuple_file=sim.root --ext-str histo_file=sim_validation.root \
     "$here/workflows/sim.jsonnet" >"$out/sim.json"
