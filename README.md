@@ -37,6 +37,7 @@ repositories side by side:
 
 ```sh
 for repo in aegir Shannon Trout; do pixi run --manifest-path ../$repo/pixi.toml install; done
+AEGIR_INPUTS=resources \
 AEGIR_RUN="pixi run --manifest-path $PWD/../aegir/pixi.toml" \
 SHANNON_RUN="pixi run --manifest-path $PWD/../Shannon/pixi.toml" \
 TROUT_RUN="pixi run --manifest-path $PWD/../Trout/pixi.toml" \
@@ -46,7 +47,8 @@ pixi run test
 ```
 
 Leave out any of the `*_RUN` variables to use the released package for
-that stage instead. For aegir 0.5 or older, set `DETECTOR_IDS=positional`.
+that stage instead. `AEGIR_INPUTS=resources` needs an aegir newer than 0.6;
+leave it out for the released one. For aegir 0.5 or older, set `DETECTOR_IDS=positional`.
 
 ## What is checked
 
@@ -105,6 +107,10 @@ handles real hits.
 aegir up to 0.5 numbers detectors by their position in `sensitive_volumes`;
 later versions take the detector from each entry. `DETECTOR_IDS` selects
 the form: `explicit` (the default) or `positional` for aegir up to 0.5.
+
+aegir up to 0.6 takes the geometry and the field as sources, later versions
+as phlex resources. `AEGIR_INPUTS` selects between them: `sources` (the
+default, for the released package) or `resources` (for main).
 
 ## Contributing
 

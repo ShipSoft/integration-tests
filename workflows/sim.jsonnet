@@ -35,15 +35,24 @@ local sensitive_volumes =
   else if ext('detector_ids') == 'explicit' then detectors
   else error 'detector_ids must be positional or explicit';
 
+// aegir up to 0.6 takes the geometry and the field as sources; later aegir
+// takes them as phlex resources. Select with
+// --ext-str aegir_inputs=sources|resources.
+local aegir_inputs = ext('aegir_inputs');
+assert std.member(['sources', 'resources'], aegir_inputs) :
+       'aegir_inputs must be sources or resources';
+local geometry_and_field = {
+  field: lib.field_map(field_maps.magnets),
+  geometry: lib.geomodel_geometry {
+    db_file: ext('geometry'),
+    sensitive_volumes: sensitive_volumes,
+  },
+};
+
 {
   stage: lib.stage,
   driver: lib.driver(std.parseInt(ext('events'))),
   sources: {
-    field: lib.field_map(field_maps.magnets),
-    geometry: lib.geomodel_geometry {
-      db_file: ext('geometry'),
-      sensitive_volumes: sensitive_volumes,
-    },
     gun: lib.gun {
       seed: std.parseInt(ext('seed')),
       p_min: std.parseJson(ext('p_min')),
@@ -51,7 +60,8 @@ local sensitive_volumes =
       max_theta: std.parseJson(ext('max_theta')),
       vertex_z: std.parseJson(ext('vertex_z')),
     },
-  },
+  } + (if aegir_inputs == 'sources' then geometry_and_field else {}),
+  [if aegir_inputs == 'resources' then 'resources']: geometry_and_field,
   modules: {
     geant4: lib.geant4 { seed: std.parseInt(ext('seed')) },
     // Keep events without hits: Shannon reads entry i for cell i, so every
