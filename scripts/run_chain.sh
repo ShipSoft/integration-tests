@@ -22,6 +22,9 @@
 #                   >= 0.6) or positional (older aegir) (default explicit)
 #   AEGIR_INPUTS    where aegir takes the geometry and the field from: sources
 #                   (aegir <= 0.6) or resources (later aegir) (default sources)
+#   SHANNON_POT_ON  what Shannon reads POT from: module (digitise_hits, Shannon
+#                   <= 0.5) or source (read_sim_file, later Shannon) (default
+#                   module)
 #   AEGIR_RUN, SHANNON_RUN, TROUT_RUN
 #                   command prefix to run that stage's phlex with, e.g.
 #                   "pixi run --manifest-path ../aegir/pixi.toml" (default: none,
@@ -44,6 +47,7 @@ MAX_THETA=${MAX_THETA:-0.01}
 VERTEX_Z=${VERTEX_Z:-30000}
 DETECTOR_IDS=${DETECTOR_IDS:-explicit}
 AEGIR_INPUTS=${AEGIR_INPUTS:-sources}
+SHANNON_POT_ON=${SHANNON_POT_ON:-module}
 AEGIR_WORKFLOWS=${AEGIR_WORKFLOWS:-$CONDA_PREFIX/share/aegir/workflows}
 TROUT_WORKFLOWS=${TROUT_WORKFLOWS:-$CONDA_PREFIX/share/trout/workflows}
 field_lib=$SHIPFIELD_ROOT/share/field
@@ -80,6 +84,7 @@ jsonnet -J "$AEGIR_WORKFLOWS" -J "$field_lib" \
 stage sim "${AEGIR_RUN:-}"
 
 jsonnet --ext-str spills="$EVENTS" --ext-str seed="$SEED" --ext-str pot="$POT" \
+    --ext-str pot_on="$SHANNON_POT_ON" \
     --ext-str input_file=sim.root \
     --ext-str rntuple_file=digi.root --ext-str histo_file=digi_validation.root \
     "$here/workflows/digi.jsonnet" >"$out/digi.json"
