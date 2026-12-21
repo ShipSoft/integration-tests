@@ -37,7 +37,6 @@ repositories side by side:
 
 ```sh
 for repo in aegir Shannon Trout; do pixi run --manifest-path ../$repo/pixi.toml install; done
-DETECTOR_IDS=explicit \
 AEGIR_RUN="pixi run --manifest-path $PWD/../aegir/pixi.toml" \
 SHANNON_RUN="pixi run --manifest-path $PWD/../Shannon/pixi.toml" \
 TROUT_RUN="pixi run --manifest-path $PWD/../Trout/pixi.toml" \
@@ -47,7 +46,7 @@ pixi run test
 ```
 
 Leave out any of the `*_RUN` variables to use the released package for
-that stage instead. `DETECTOR_IDS=explicit` needs an aegir newer than 0.5.
+that stage instead. For aegir 0.5 or older, set `DETECTOR_IDS=positional`.
 
 ## What is checked
 
@@ -105,7 +104,7 @@ handles real hits.
 
 aegir up to 0.5 numbers detectors by their position in `sensitive_volumes`;
 later versions take the detector from each entry. `DETECTOR_IDS` selects
-the form (`positional` for the released package, `explicit` for main).
+the form: `explicit` (the default) or `positional` for aegir up to 0.5.
 
 ## Contributing
 
